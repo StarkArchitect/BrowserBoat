@@ -1,10 +1,10 @@
 # RIVERLINE — BrowserBoat
 
-A procedural 3D river-boat exploration game built with Three.js. The scene is designed around a wooded freshwater river, small white runabout, shimmering green water, shoreline rocks, forest canopy, boat wake, spray, and a synthesized soundscape.
+A procedural 3D freshwater river-boat exploration game built with Three.js. It recreates the type of boating experience in the supplied Reel: a small white runabout on a green wooded river, with moving water, wake, spray, changing camera angles, underwater viewing and a generated soundscape.
 
 ## Run locally
 
-Because the game uses JavaScript modules, serve this folder over HTTP rather than opening `index.html` as a `file://` URL:
+Serve this folder over HTTP (do not open `index.html` as a `file://` URL):
 
 ```bash
 python3 -m http.server 8080
@@ -25,16 +25,24 @@ Then open `http://localhost:8080`.
 - **Mouse wheel:** zoom
 - **Touch:** drag the on-screen analogue pad up/down for throttle/reverse and left/right to steer; use CAMERA to cycle views
 
-Audio starts after the first user gesture, as required by mobile browsers. All environment geometry and sound effects are procedural; no paid models, textures or audio files are required. Three.js is loaded from jsDelivr.
+Sound begins after the first tap/click because mobile browsers restrict audio autoplay. Engine, wind, water, splashes and bird calls are synthesized in-browser. No paid assets or downloaded audio are required. Three.js is loaded from jsDelivr.
 
-## Rendering and performance
+## GitHub Pages deployment
 
-The project is tuned for mobile browser GPUs: device pixel ratio is capped, the scene uses instanced woodland/rock/grass geometry, spray uses a bounded particle pool, and shadows can be disabled with the quality button. It supports portrait and landscape layouts.
+1. Open this repository's **Settings → Pages**.
+2. Under **Build and deployment → Source**, select **GitHub Actions** and save.
+3. Open **Actions → Deploy BrowserBoat to GitHub Pages** and run the workflow on `main` (or push a new commit).
 
-## Inspiration and acknowledgements
+The first deployment cannot create the Pages site through the connected GitHub App permissions, so this one-time setting must be enabled manually.
 
-The scene recreates the *type* of river-boat experience shown in the supplied reference clip. Its underlying engineering approach is informed by public Three.js boat-simulation work, including the MIT-licensed [Open Water](https://github.com/bob6664569/open-water) project (particularly its touch-first control flow, camera modes, adaptive rendering, wake/boat audio concepts, and procedural simulation approach). This repository's game implementation is an independent procedural build.
+## Rendering
+
+The scene uses procedural water, shoreline, forest, rocks, grass, wake, spray and hills. Instancing and a capped pixel ratio are used to keep the workload suitable for mobile browsers. It supports portrait and landscape layouts. The driving model is lightweight arcade-style boat handling rather than a marine engineering simulation.
+
+## Acknowledgements
+
+The implementation is an independent procedural build, informed by public Three.js boat-simulation patterns including the MIT-licensed [Open Water](https://github.com/bob6664569/open-water) project.
 
 ## License
 
-This project is released under the MIT License. See `LICENSE`.
+MIT. See `LICENSE`.
