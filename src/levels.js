@@ -1,0 +1,27 @@
+export const LEVELS = [
+  {id:1,name:"FROSTLINE FLOW",formula:"H₂O  →  ICE",element:"WATER",briefing:"Find your flow. The frozen bends are slippery.",accent:"#81e7f4",length:2180,
+    path:[[0,0],[0,330],[105,510],[105,820],[-75,1010],[-75,1320],[40,1510],[40,1840],[-20,2010],[-20,2180]],
+    hazards:[{s:280,l:-36,type:"ice",size:38},{s:650,l:30,type:"ice",size:42},{s:910,l:-28,type:"slush",size:34},{s:1035,l:32,type:"sand",size:38},{s:1190,l:32,type:"ice",size:42},{s:1510,l:-32,type:"ice",size:38},{s:1840,l:30,type:"slush",size:36}],
+    atoms:[{s:430,l:32},{s:760,l:-35},{s:1080,l:34},{s:1430,l:0},{s:1740,l:-28},{s:2050,l:28}]},
+  {id:2,name:"SALT CIRCUIT",formula:"NaCl  ⇌  Na⁺ + Cl⁻",element:"IONS",briefing:"Read the current. Charged gates punish the wrong lane.",accent:"#8fc8ff",length:2440,
+    path:[[0,0],[0,280],[-110,460],[-110,760],[70,950],[70,1260],[145,1450],[145,1740],[-40,1940],[-40,2210],[0,2440]],
+    hazards:[{s:330,l:-30,type:"ion",size:38},{s:620,l:34,type:"ion",size:42},{s:930,l:0,type:"gate",size:55},{s:1190,l:-35,type:"ion",size:40},{s:1510,l:36,type:"gate",size:54},{s:1810,l:-30,type:"ion",size:42},{s:2100,l:30,type:"ion",size:38}],
+    atoms:[{s:470,l:34},{s:790,l:-32},{s:1070,l:36},{s:1370,l:-38},{s:1690,l:30},{s:1980,l:-30},{s:2290,l:0}]},
+  {id:3,name:"THERMAL SHIFT",formula:"ΔT  =  i K m",element:"HEAT",briefing:"Hot zones expand. Keep the droplet cool and moving.",accent:"#ffd18a",length:2570,
+    path:[[0,0],[0,360],[125,560],[125,880],[-85,1080],[-85,1370],[55,1560],[55,1870],[-95,2070],[-95,2350],[0,2570]],
+    hazards:[{s:290,l:32,type:"heat",size:42},{s:600,l:-30,type:"heat",size:42},{s:880,l:0,type:"steam",size:42},{s:1160,l:34,type:"heat",size:44},{s:1460,l:-34,type:"heat",size:42},{s:1740,l:28,type:"steam",size:45},{s:2040,l:-30,type:"heat",size:44},{s:2320,l:32,type:"heat",size:42}],
+    atoms:[{s:450,l:-32},{s:760,l:34},{s:1030,l:-32},{s:1330,l:30},{s:1630,l:-34},{s:1930,l:30},{s:2210,l:-32},{s:2460,l:0}]},
+  {id:4,name:"GEAR REACTION",formula:"τ = r F",element:"KINETICS",briefing:"Timing is everything. Slip past the rotating machinery.",accent:"#e9b77d",length:2700,
+    path:[[0,0],[0,330],[-115,520],[-115,820],[80,1010],[80,1320],[-95,1510],[-95,1810],[70,2000],[70,2370],[0,2700]],
+    hazards:[{s:320,l:-32,type:"gear",size:45},{s:620,l:34,type:"gear",size:46},{s:930,l:0,type:"gear",size:52},{s:1220,l:-34,type:"gear",size:46},{s:1530,l:32,type:"gear",size:48},{s:1830,l:-30,type:"gear",size:48},{s:2130,l:32,type:"gear",size:48},{s:2430,l:-28,type:"gear",size:46}],
+    atoms:[{s:470,l:32},{s:770,l:-35},{s:1080,l:34},{s:1390,l:-34},{s:1690,l:34},{s:1990,l:-34},{s:2290,l:32},{s:2580,l:0}]},
+  {id:5,name:"VOLTAGE FALLS",formula:"I = V / R",element:"ELECTRICITY",briefing:"Follow the safe route between charged pulses.",accent:"#8de9d4",length:2820,
+    path:[[0,0],[0,300],[115,500],[115,790],[-100,980],[-100,1280],[85,1470],[85,1770],[-100,1960],[-100,2260],[35,2450],[35,2820]],
+    hazards:[{s:280,l:30,type:"electric",size:44},{s:570,l:-32,type:"electric",size:46},{s:860,l:0,type:"gate",size:55},{s:1150,l:34,type:"electric",size:44},{s:1440,l:-34,type:"electric",size:46},{s:1730,l:30,type:"gate",size:55},{s:2020,l:-32,type:"electric",size:46},{s:2310,l:30,type:"electric",size:44},{s:2590,l:-30,type:"electric",size:46}],
+    atoms:[{s:430,l:-30},{s:720,l:32},{s:1010,l:-35},{s:1300,l:32},{s:1590,l:-34},{s:1880,l:34},{s:2170,l:-32},{s:2460,l:34},{s:2720,l:0}]},
+  {id:6,name:"PHASE FINALE",formula:"H₂O(s) ⇌ H₂O(l) ⇌ H₂O(g)",element:"ALL ELEMENTS",briefing:"The final synthesis. Master every phase and reach the core.",accent:"#d4b7ff",length:3150,
+    path:[[0,0],[0,300],[-110,490],[-110,790],[100,980],[100,1280],[-95,1470],[-95,1770],[105,1960],[105,2260],[-65,2450],[-65,2780],[0,2980],[0,3150]],
+    hazards:[{s:280,l:-32,type:"ice",size:40},{s:560,l:34,type:"heat",size:42},{s:850,l:0,type:"gear",size:50},{s:1140,l:-34,type:"electric",size:46},{s:1430,l:34,type:"heat",size:42},{s:1720,l:-32,type:"ion",size:42},{s:2010,l:32,type:"gear",size:50},{s:2300,l:-34,type:"electric",size:46},{s:2590,l:32,type:"steam",size:44},{s:2880,l:-30,type:"ion",size:42}],
+    atoms:[{s:420,l:32},{s:700,l:-34},{s:990,l:34},{s:1280,l:-32},{s:1570,l:34},{s:1860,l:-32},{s:2150,l:34},{s:2440,l:-34},{s:2730,l:32},{s:3020,l:0}]}
+];
+export function pathLength(points){let total=0;for(let i=1;i<points.length;i++)total+=Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]);return total;}

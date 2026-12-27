@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+<defs>
+ <linearGradient id="g" x1="22" y1="16" x2="150" y2="158" gradientUnits="userSpaceOnUse"><stop stop-color="#e5ffff"/><stop offset=".34" stop-color="#81eafb"/><stop offset="1" stop-color="#157ca6"/></linearGradient>
+ <linearGradient id="hex" x1="20" y1="20" x2="160" y2="160" gradientUnits="userSpaceOnUse"><stop stop-color="#a4f6f4" stop-opacity=".8"/><stop offset="1" stop-color="#368fa9" stop-opacity=".12"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<path d="M90 8 159 48v84l-69 40-69-40V48L90 8Z" fill="#0a2432" stroke="url(#hex)" stroke-width="3"/>
+<path d="M90 26 145 58v64l-55 32-55-32V58l55-32Z" fill="none" stroke="#7be8f0" stroke-opacity=".24"/>
+<path d="M90 46C80 64 52 91 52 113a38 38 0 0 0 76 0c0-22-28-49-38-67Z" fill="#61d7ec" opacity=".24" filter="url(#glow)"/>
+<path d="M90 43C78 64 58 88 58 111a32 32 0 0 0 64 0c0-23-20-47-32-68Z" fill="url(#g)" stroke="#e5ffff" stroke-width="2"/>
+<path d="M79 88c-8 15-11 26-6 36" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<circle cx="104" cy="111" r="5" fill="#e8ffff" opacity=".72"/>
+<path d="M67 138h46" stroke="#c5ffff" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+<path d="M90 14v12M150 49l-9 5M30 49l9 5" stroke="#9df6f7" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+</svg>

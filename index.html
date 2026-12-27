@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#081923">
+  <meta name="description" content="DROP LAB: ELEMENTAL ESCAPE — a chemistry-inspired pipe maze puzzle runner.">
+  <title>DROP LAB — ELEMENTAL ESCAPE</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="game" aria-label="DROP LAB game canvas"></canvas>
+    <div class="vignette"></div>
+    <section id="menu" class="screen menu-screen">
+      <div class="topline"><span>AN INTERACTIVE SCIENCE ARCADE</span><span class="pill">v1.0 · SIX EXPERIMENTS</span></div>
+      <div class="brand">
+        <img class="logo" src="./assets/logo.svg" alt="Drop Lab logo">
+        <div class="brand-copy"><span class="eyebrow">THE ELEMENTAL EXPERIMENT</span><h1>DROP LAB</h1><p>ELEMENTAL ESCAPE</p></div>
+      </div>
+      <p class="tagline">Every reaction starts with a single drop.</p>
+      <div class="menu-actions">
+        <button id="start-game" class="primary-button">START EXPERIMENT <span>↗</span></button>
+        <button id="open-levels" class="ghost-button">LEVEL SELECT</button>
+        <button id="open-howto" class="ghost-button">HOW TO PLAY</button>
+      </div>
+      <div class="menu-footer"><span>H₂O · NaCl · ΔT · τ · V/R</span><span>DESIGNED FOR TOUCH + KEYBOARD</span></div>
+    </section>
+    <section id="level-select" class="screen panel-screen" hidden>
+      <div class="panel-head"><div><span class="eyebrow">YOUR LAB JOURNEY</span><h2>SELECT EXPERIMENT</h2></div><button id="levels-back" class="close-button">✕</button></div>
+      <div id="level-grid" class="level-grid"></div>
+    </section>
+    <section id="howto" class="screen panel-screen howto-screen" hidden>
+      <div class="panel-head"><div><span class="eyebrow">FIELD NOTES</span><h2>HOW TO PLAY</h2></div><button id="howto-back" class="close-button">✕</button></div>
+      <div class="instructions">
+        <div class="instruction-row"><b>01</b><div><strong>STEER THE DROP</strong><p>Hold the left and right buttons, use A / D, or touch either side of the playfield.</p></div></div>
+        <div class="instruction-row"><b>02</b><div><strong>AVOID REACTIONS</strong><p>Frost, heat, gears and electric fields destabilise your droplet. You have three lives.</p></div></div>
+        <div class="instruction-row"><b>03</b><div><strong>COLLECT ATOMS</strong><p>Pick up the glowing energy atoms to increase your experiment score.</p></div></div>
+        <div class="instruction-row"><b>04</b><div><strong>COMPLETE THE ROUTE</strong><p>Reach the reaction gate to unlock the next experiment. Each level introduces new hazards.</p></div></div>
+      </div>
+      <div class="control-hint">TOUCHSCREEN · KEYBOARD · TRACKPAD</div>
+    </section>
+    <section id="hud" class="hud" hidden>
+      <div class="hud-top">
+        <div class="hud-level"><span class="eyebrow">CURRENT EXPERIMENT</span><strong id="level-title">FROSTLINE FLOW</strong><small id="formula">H₂O → ICE</small></div>
+        <div class="hud-actions"><span class="atom-pill">✧ <b id="atom-count">0/6</b></span><button id="sound-toggle" class="mini-button">SOUND ON</button><button id="pause-button" class="mini-button pause-mini">Ⅱ</button></div>
+      </div>
+      <div class="progress-track"><div id="progress-fill"></div></div>
+      <div class="hud-bottom"><span id="progress-text">0%</span><span id="lives">♥ ♥ ♥</span></div>
+    </section>
+    <div id="touch-left" class="touch-control left-control" hidden><span>‹</span><small>LEFT</small></div>
+    <div id="touch-right" class="touch-control right-control" hidden><span>›</span><small>RIGHT</small></div>
+    <div id="toast" class="toast"></div>
+    <section id="pause" class="modal-screen" hidden>
+      <div class="modal-card"><span class="eyebrow">EXPERIMENT PAUSED</span><h2>TAKE A BREATHER</h2><p>Your droplet is holding position.</p><button id="resume-game" class="primary-button">RESUME</button><button id="restart-game" class="ghost-button">RESTART LEVEL</button><button id="quit-game" class="ghost-button">EXIT TO LAB</button></div>
+    </section>
+    <section id="complete" class="modal-screen" hidden>
+      <div class="modal-card success-card"><div class="success-mark">✓</div><span class="eyebrow">REACTION COMPLETE</span><h2 id="complete-level">FROSTLINE FLOW</h2><p>Experiment stabilised. Excellent work.</p><div class="score-label">FINAL SCORE</div><div id="score" class="score-value">0</div><button id="next-level" class="primary-button">NEXT LEVEL</button><button id="complete-menu" class="ghost-button">LEVEL SELECT</button></div>
+    </section>
+    <section id="fail" class="modal-screen" hidden>
+      <div class="modal-card"><div class="fail-mark">!</div><span class="eyebrow">REACTION DESTABILIZED</span><h2>DROP LOST</h2><p>Reset the experiment and try another route.</p><button id="retry-level" class="primary-button">RETRY EXPERIMENT</button><button id="fail-menu" class="ghost-button">EXIT TO LAB</button></div>
+    </section>
+    <div class="corner-mark">DL<span>·</span>LAB / 06</div>
+  </main>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>
