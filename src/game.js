@@ -209,10 +209,12 @@ function startLevel(index) {
   state.lives=3;state.atoms=0;state.totalAtoms=activeLevel.atoms.length;state.score=0;
   state.hitTimer=0;state.invuln=0;state.time=0;state.collected.clear();state.particles=[];
   state.cameraY=state.progress;state.cameraX=0;state.shake=0;showScreen("playing");
-  ui.levelTitle.textContent=activeLevel.name;ui.formula.textContent=activeLevel.formula;updateHud();playTone(520,.08);
+  ui.levelTitle.textContent=activeLevel.name;ui.formula.textContent=activeLevel.formula;updateHud();toast(activeLevel.briefing);playTone(520,.08);
 }
 function showScreen(name) {
-  state.screen=name;ui.menu.hidden=name!=="menu";ui.levelSelect.hidden=name!=="levels";ui.howto.hidden=name!=="howto";
+  state.screen=name;
+  if(name==="menu"){activeLevel=null;state.particles=[];state.pointerInput=0;state.input=0;}
+  ui.menu.hidden=name!=="menu";ui.levelSelect.hidden=name!=="levels";ui.howto.hidden=name!=="howto";
   ui.hud.hidden=name!=="playing";ui.pause.hidden=name!=="pause";ui.complete.hidden=name!=="complete";ui.fail.hidden=name!=="fail";
   ui.touchLeft.hidden=name!=="playing";ui.touchRight.hidden=name!=="playing";
 }
@@ -306,6 +308,7 @@ function update(dt) {
       if(state.lives<=0){showScreen("fail");return;}
     }
   });
+  if(state.screen!=="playing")return;
   activeLevel.atoms.forEach((a,i)=>{
     if(state.collected.has("a"+i)||Math.abs(a.s-state.progress)>18)return;
     if(Math.abs(a.l-state.lateral)<36){
